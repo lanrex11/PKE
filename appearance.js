@@ -41,7 +41,7 @@ function updateAppearanceControls() {
   document.querySelectorAll('[data-theme-toggle]').forEach(button => {
     button.setAttribute('aria-pressed', String(isDark));
     const label = button.querySelector('[data-theme-toggle-label]');
-    const labelText = isDark ? 'Activar modo claro' : 'Activar modo oscuro';
+    const labelText = isDark ? 'Modu argia aukeratu' : 'Modu iluna aktibatu';
     if (label && label.textContent !== labelText) {
       label.textContent = labelText;
     }
