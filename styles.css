@@ -615,32 +615,32 @@ footer a:hover {
   background-color: transparent;
 }
 
-.day-event-verde {
-  background-color: var(--verde) !important;
-  color: var(--texto-acento) !important;
+.day-event-gris {
+  background-color: #999999 !important;
+  color: #fff !important;
   font-weight: 700;
 }
 
 .day-event-azul {
-  background-color: #2b8fc4 !important;
+  background-color: #0072b2 !important;
   color: #fff !important;
   font-weight: 700;
 }
 
 .day-event-naranja {
-  background-color: #f08019 !important;
+  background-color: #e69f00 !important;
   color: #fff !important;
   font-weight: 700;
 }
 
-.day-event-rojo {
-  background-color: #d63a4a !important;
+.day-event-amarillo-claro {
+  background-color: #f0e442 !important;
   color: #fff !important;
   font-weight: 700;
 }
 
-.day-event-rosa {
-  background-color: #c13584 !important;
+.day-event-morado-oscuro {
+  background-color: #332288 !important;
   color: #fff !important;
   font-weight: 700;
 }
