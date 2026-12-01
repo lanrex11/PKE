@@ -496,6 +496,22 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+        const eventDescriptions = {
+            'day-event-gris': 'Ikasleak GrALa GAUR-en matrikulatu eta defentsa eskaera',
+            'day-event-azul': 'Lana ADDI plataformara igo. Posterra bidali.',
+            'day-event-amarillo-claro': 'Lanen defentsak.',
+            'day-event-naranja': 'Epaimahaiko idazkariak kalifikazioak jakitera eman.',
+            'day-event-morado-oscuro': 'Behin betiko kalifikazioak jakitera eman.'
+        };
+
+        document.querySelectorAll('.day-cell[class*="day-event-"]').forEach(cell => {
+            const eventClass = Object.keys(eventDescriptions).find(name => cell.classList.contains(name));
+            if (eventClass) {
+                cell.setAttribute('role', 'img');
+                cell.setAttribute('aria-label', `${cell.textContent.trim()}: ${eventDescriptions[eventClass]}`);
+            }
+        });
+
         fetch('menu.html')
             .then(response => response.text())
             .then(data => { document.getElementById('header-container').innerHTML = data; })
