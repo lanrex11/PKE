@@ -448,6 +448,35 @@ footer a:hover {
   font-variant-numeric: tabular-nums;
 }
 
+.color-vision-setting {
+  display: block;
+  margin: 0.25rem 0 0.4rem;
+  font-weight: 600;
+}
+
+.color-vision-select {
+  min-height: 40px;
+}
+
+.color-vision-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+:root[data-color-vision-filter="protanopia"] body {
+  filter: url(#filter-protanopia);
+}
+
+:root[data-color-vision-filter="deuteranopia"] body {
+  filter: url(#filter-deuteranopia);
+}
+
+:root[data-color-vision-filter="tritanopia"] body {
+  filter: url(#filter-tritanopia);
+}
+
 /* ---------- Memoriak / ADDI ---------- */
 .memoria-item {
   transition: transform 0.18s ease, box-shadow 0.18s ease;

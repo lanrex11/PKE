@@ -1,6 +1,8 @@
 const fontSizeOptions = [80, 90, 100, 110, 120, 130, 140];
 const themeStorageKey = 'gral-theme';
 const fontSizeStorageKey = 'gral-font-size';
+const colorVisionStorageKey = 'gral-color-vision-filter';
+const colorVisionOptions = ['none', 'protanopia', 'deuteranopia', 'tritanopia'];
 
 function readAppearancePreference(key) {
   try {
@@ -22,6 +24,8 @@ function saveAppearancePreference(key, value) {
 let activeTheme = readAppearancePreference(themeStorageKey) === 'dark' ? 'dark' : 'light';
 const storedFontSize = Number(readAppearancePreference(fontSizeStorageKey));
 let activeFontSize = fontSizeOptions.includes(storedFontSize) ? storedFontSize : 100;
+const storedColorVision = readAppearancePreference(colorVisionStorageKey);
+let activeColorVision = colorVisionOptions.includes(storedColorVision) ? storedColorVision : 'none';
 
 function applyTheme() {
   if (activeTheme === 'dark') {
@@ -33,6 +37,14 @@ function applyTheme() {
 
 function applyFontSize() {
   document.documentElement.style.fontSize = `${activeFontSize}%`;
+}
+
+function applyColorVisionFilter() {
+  if (activeColorVision === 'none') {
+    document.documentElement.removeAttribute('data-color-vision-filter');
+  } else {
+    document.documentElement.dataset.colorVisionFilter = activeColorVision;
+  }
 }
 
 function updateAppearanceControls() {
@@ -59,6 +71,9 @@ function updateAppearanceControls() {
     .forEach(button => { button.disabled = activeFontSize === fontSizeOptions[0]; });
   document.querySelectorAll('[data-font-increase]')
     .forEach(button => { button.disabled = activeFontSize === fontSizeOptions[fontSizeOptions.length - 1]; });
+
+  document.querySelectorAll('[data-color-vision-filter]')
+    .forEach(select => { select.value = activeColorVision; });
 }
 
 function closeAppearancePanel() {
@@ -74,6 +89,7 @@ function closeAppearancePanel() {
 
 applyTheme();
 applyFontSize();
+applyColorVisionFilter();
 
 document.addEventListener('click', event => {
   const panel = document.getElementById('appearanceSettingsPanel');
@@ -118,6 +134,17 @@ document.addEventListener('click', event => {
   if (!event.target.closest('.appearance-settings')) {
     closeAppearancePanel();
   }
+});
+
+document.addEventListener('change', event => {
+  if (!event.target.matches('[data-color-vision-filter]')) {
+    return;
+  }
+
+  activeColorVision = colorVisionOptions.includes(event.target.value) ? event.target.value : 'none';
+  applyColorVisionFilter();
+  saveAppearancePreference(colorVisionStorageKey, activeColorVision);
+  updateAppearanceControls();
 });
 
 document.addEventListener('keydown', event => {
